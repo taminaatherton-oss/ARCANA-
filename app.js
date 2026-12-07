@@ -79,7 +79,13 @@ async function grokAnalyze() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer xai-ВАШ_КЛЮЧ_СЮДА`  // <<< СЮДА ВСТАВЬ СВОЙ КЛЮЧ
+        'Authorization': `Bearer curl https://api.x.ai/v1/responses \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $XAI_API_KEY" \
+  -d '{
+    "model": "grok-4.7",
+    "input": "Fix this function and explain the bug: function median(a){a.sort();return a[a.length/2]}"
+}'`  // <<< СЮДА ВСТАВЬ СВОЙ КЛЮЧ
       },
       body: JSON.stringify({
         model: "grok-4.5",
